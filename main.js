@@ -119,6 +119,7 @@ function addTodo() {
         id: nextId++,
         text: text,
         completed: false,
+        favorited: false,
         dueDate: dueDateInput.value || null,
         notes: '',
         priority: prioritySelect.value || null
@@ -135,6 +136,15 @@ function toggleTodo(id) {
     const todo = todos.find(t => t.id === id);
     if (todo) {
         todo.completed = !todo.completed;
+        saveTodos();
+        renderTodos();
+    }
+}
+
+function toggleFavorite(id) {
+    const todo = todos.find(t => t.id === id);
+    if (todo) {
+        todo.favorited = !todo.favorited;
         saveTodos();
         renderTodos();
     }
@@ -219,6 +229,7 @@ function renderTodos() {
                 ${dueDateHtml}
                 <span class="todo-notes-dot${hasNotes ? '' : ' hidden'}"></span>
                 <button class="todo-expand" title="Toggle notes">${isExpanded ? '▲' : '▼'}</button>
+                <button class="todo-favorite${todo.favorited ? ' favorited' : ''}" title="Toggle favorite">${todo.favorited ? '★' : '☆'}</button>
                 <button class="todo-delete">Delete</button>
             </div>
             ${isExpanded ? `
@@ -230,6 +241,7 @@ function renderTodos() {
         li.querySelector('.todo-checkbox').addEventListener('change', () => toggleTodo(todo.id));
         li.querySelector('.todo-delete').addEventListener('click', () => deleteTodo(todo.id));
         li.querySelector('.todo-expand').addEventListener('click', () => toggleExpand(todo.id));
+        li.querySelector('.todo-favorite').addEventListener('click', () => toggleFavorite(todo.id));
 
         if (isExpanded) {
             const textarea = li.querySelector('.todo-notes-input');

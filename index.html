@@ -9,6 +9,7 @@
 <body>
     <header>
         <h1>My App</h1>
+        <button id="darkModeToggle" aria-label="Toggle dark mode">🌙</button>
     </header>
 
     <main>
@@ -16,6 +17,13 @@
             <h1>My Todos</h1>
             <div class="input-section">
                 <input type="text" id="todoInput" placeholder="Add a new todo...">
+                <input type="date" id="dueDateInput" title="Due date (optional)">
+                <select id="prioritySelect" title="Priority (optional)">
+                    <option value="">No priority</option>
+                    <option value="high">High</option>
+                    <option value="medium">Medium</option>
+                    <option value="low">Low</option>
+                </select>
                 <button id="addBtn">Add</button>
             </div>
 
@@ -23,6 +31,16 @@
                 <button class="filter-btn active" data-filter="all">All</button>
                 <button class="filter-btn" data-filter="active">Active</button>
                 <button class="filter-btn" data-filter="completed">Completed</button>
+                <button class="filter-btn sort-btn" id="sortByDueDateBtn" data-active="false">Sort by due date</button>
+                <button class="filter-btn sort-btn" id="sortByPriorityBtn" data-active="false">Sort by priority</button>
+            </div>
+
+            <div id="bulkToolbar" class="bulk-toolbar" style="display:none">
+                <label class="bulk-select-all">
+                    <input type="checkbox" id="selectAllCheckbox"> Select All
+                </label>
+                <button id="markAllCompleteBtn">Mark All Complete</button>
+                <button id="deleteCompletedBtn">Delete Completed</button>
             </div>
 
             <ul class="todoList" id="todoList"></ul>

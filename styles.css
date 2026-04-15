@@ -8,7 +8,21 @@
     --color-primary: #3b82f6;
     --color-background: #ffffff;
     --color-text: #1f2937;
+    --color-border: #e5e7eb;
+    --color-surface: #f9fafb;
+    --color-surface-hover: #f3f4f6;
+    --color-text-muted: #6b7280;
     --spacing: 1rem;
+}
+
+[data-theme="dark"] {
+    --color-primary: #60a5fa;
+    --color-background: #111827;
+    --color-text: #f9fafb;
+    --color-border: #374151;
+    --color-surface: #1f2937;
+    --color-surface-hover: #374151;
+    --color-text-muted: #9ca3af;
 }
 
 body {
@@ -23,7 +37,25 @@ body {
 
 header {
     padding: var(--spacing);
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid var(--color-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#darkModeToggle {
+    padding: 0.4rem 0.75rem;
+    background: none;
+    border: 1px solid var(--color-border);
+    border-radius: 0.375rem;
+    cursor: pointer;
+    font-size: 1.1rem;
+    line-height: 1;
+    transition: background-color 0.2s;
+}
+
+#darkModeToggle:hover {
+    background-color: var(--color-surface-hover);
 }
 
 main {
@@ -33,10 +65,10 @@ main {
 
 footer {
     padding: var(--spacing);
-    border-top: 1px solid #e5e7eb;
+    border-top: 1px solid var(--color-border);
     text-align: center;
     font-size: 0.875rem;
-    color: #6b7280;
+    color: var(--color-text-muted);
 }
 
 .container {
@@ -51,14 +83,44 @@ footer {
     margin-bottom: 2rem;
 }
 
-.input-section input {
+.input-section input[type="text"] {
     flex: 1;
     padding: 0.75rem;
-    border: 1px solid #d1d5db;
+    border: 1px solid var(--color-border);
     border-radius: 0.375rem;
     font-size: 1rem;
+    background-color: var(--color-background);
+    color: var(--color-text);
 }
 
+.input-section input[type="date"] {
+    padding: 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.375rem;
+    font-size: 1rem;
+    color: var(--color-text);
+    background-color: var(--color-background);
+    cursor: pointer;
+}
+
+#prioritySelect {
+    padding: 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.375rem;
+    font-size: 1rem;
+    color: var(--color-text);
+    background-color: var(--color-background);
+    cursor: pointer;
+}
+
+#prioritySelect:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.input-section input[type="date"]:focus,
+.input-section input[type="text"]:focus,
 .input-section input:focus {
     outline: none;
     border-color: var(--color-primary);
@@ -89,15 +151,15 @@ footer {
 .filters {
     display: flex;
     gap: 0.5rem;
-    margin-bottom: 2rem;
+    margin-bottom: 1rem;
     flex-wrap: wrap;
 }
 
 .filter-btn {
     padding: 0.5rem 1rem;
-    background-color: #f3f4f6;
+    background-color: var(--color-surface-hover);
     color: var(--color-text);
-    border: 1px solid #e5e7eb;
+    border: 1px solid var(--color-border);
     border-radius: 0.375rem;
     font-weight: 500;
     cursor: pointer;
@@ -105,7 +167,7 @@ footer {
 }
 
 .filter-btn:hover {
-    background-color: #e5e7eb;
+    background-color: var(--color-border);
 }
 
 .filter-btn.active {
@@ -114,25 +176,74 @@ footer {
     border-color: var(--color-primary);
 }
 
-/* Todo list (Feature 1) */
+/* Bulk toolbar */
+.bulk-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 0.75rem;
+    margin-bottom: 1rem;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 0.375rem;
+    flex-wrap: wrap;
+}
+
+.bulk-select-all {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+#markAllCompleteBtn,
+#deleteCompletedBtn {
+    padding: 0.35rem 0.85rem;
+    border-radius: 0.375rem;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#markAllCompleteBtn:hover:not(:disabled),
+#deleteCompletedBtn:hover:not(:disabled) {
+    background-color: var(--color-surface-hover);
+}
+
+#markAllCompleteBtn:disabled,
+#deleteCompletedBtn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+#deleteCompletedBtn {
+    color: #ef4444;
+    border-color: #fca5a5;
+}
+
+/* Todo list */
 .todoList {
     list-style: none;
 }
 
 .todo-item {
     display: flex;
-    align-items: center;
-    gap: 0.75rem;
+    flex-direction: column;
     padding: 1rem;
-    border: 1px solid #e5e7eb;
+    border: 1px solid var(--color-border);
     border-radius: 0.375rem;
     margin-bottom: 0.5rem;
-    background-color: #f9fafb;
+    background-color: var(--color-surface);
     transition: background-color 0.2s;
 }
 
 .todo-item:hover {
-    background-color: #f3f4f6;
+    background-color: var(--color-surface-hover);
 }
 
 .todo-item.completed {
@@ -141,7 +252,15 @@ footer {
 
 .todo-item.completed .todo-text {
     text-decoration: line-through;
-    color: #9ca3af;
+    color: var(--color-text-muted);
+}
+
+/* Row inside each todo item */
+.todo-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
 }
 
 .todo-checkbox {
@@ -177,3 +296,123 @@ footer {
 .todo-delete:active {
     background-color: #b91c1c;
 }
+
+/* Due date badge */
+.todo-due-date {
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 0.2rem 0.5rem;
+    border-radius: 0.25rem;
+    background-color: #e0f2fe;
+    color: #0369a1;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.todo-due-date.due-today {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+
+@keyframes flicker {
+    0%, 100% { background-color: #fee2e2; border-color: #fca5a5; }
+    50% { background-color: var(--color-background); border-color: var(--color-border); }
+}
+
+@keyframes flicker-dark {
+    0%, 100% { background-color: #450a0a; border-color: #991b1b; }
+    50% { background-color: var(--color-background); border-color: var(--color-border); }
+}
+
+.todo-item.due-today {
+    animation: flicker 1.2s ease-in-out infinite;
+    border-color: #fca5a5;
+}
+
+[data-theme="dark"] .todo-item.due-today {
+    animation: flicker-dark 1.2s ease-in-out infinite;
+}
+
+.todo-due-date.overdue {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+
+/* Notes expand button and dot */
+.todo-expand {
+    flex-shrink: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    padding: 0.25rem;
+    line-height: 1;
+    transition: color 0.15s;
+}
+
+.todo-expand:hover {
+    color: var(--color-text);
+}
+
+.todo-notes-dot {
+    flex-shrink: 0;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background-color: var(--color-primary);
+}
+
+.todo-notes-dot.hidden {
+    display: none;
+}
+
+/* Notes panel */
+.todo-notes-panel {
+    margin-top: 0.6rem;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--color-border);
+}
+
+.todo-notes-input {
+    width: 100%;
+    min-height: 4rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.375rem;
+    font-size: 0.875rem;
+    font-family: inherit;
+    resize: vertical;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    transition: border-color 0.2s;
+}
+
+.todo-notes-input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Priority badges */
+.todo-priority {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.2rem 0.5rem;
+    border-radius: 0.25rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.todo-priority--high   { background: #fee2e2; color: #b91c1c; }
+.todo-priority--medium { background: #fef9c3; color: #854d0e; }
+.todo-priority--low    { background: #dcfce7; color: #166534; }
+
+[data-theme="dark"] .todo-priority--high   { background: #450a0a; color: #fca5a5; }
+[data-theme="dark"] .todo-priority--medium { background: #422006; color: #fde68a; }
+[data-theme="dark"] .todo-priority--low    { background: #052e16; color: #86efac; }
+
+/* Priority left-border accent */
+.todo-item[data-priority="high"]   { border-left: 3px solid #ef4444; }
+.todo-item[data-priority="medium"] { border-left: 3px solid #eab308; }
+.todo-item[data-priority="low"]    { border-left: 3px solid #22c55e; }
